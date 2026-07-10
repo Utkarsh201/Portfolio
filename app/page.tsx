@@ -1,9 +1,10 @@
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { Timeline } from "@/components/Timeline";
+import { AboutSection } from "@/components/AboutSection";
 import { WorkSection } from "@/components/WorkSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { BlogsSection } from "@/components/BlogsSection";
+import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
   return (
@@ -12,11 +13,13 @@ export default function Home() {
       {/* Add padding-top to account for fixed header */}
       <main className="pt-28">
         <HeroSection />
-        <Timeline />
+        <AboutSection />
         <WorkSection />
         <ProjectsSection />
-        <BlogsSection />
+        {/* <BlogsSection /> */}
+        <ContactSection />
       </main>
     </div>
   );
 }
+
