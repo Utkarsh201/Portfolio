@@ -47,9 +47,10 @@ export function WorkSection() {
                                     </p>
 
                                     {/* Description */}
-                                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                                        {experience.description}
-                                    </p>
+                                    <p 
+                                        className="text-muted-foreground text-sm leading-relaxed mb-4"
+                                        dangerouslySetInnerHTML={{ __html: experience.description }}
+                                    />
 
                                     {/* Technologies */}
                                     {experience.technologies && (
