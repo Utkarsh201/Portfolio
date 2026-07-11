@@ -1,8 +1,73 @@
 "use client";
 
-import { useState } from "react";
-import { Send, Loader2, CheckCircle2, Headphones, BookOpen, Gamepad2, ExternalLink } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Send, Loader2, CheckCircle2, Headphones, BookOpen, Gamepad2, ExternalLink, X } from "lucide-react";
 import { nowData } from "@/data/now";
+
+function SuccessToast({ onClose }: { onClose: () => void }) {
+  const [progress, setProgress] = useState(100);
+
+  useEffect(() => {
+    const duration = 4000;
+    const interval = 30;
+    const step = (interval / duration) * 100;
+
+    // Progress bar ticker — only updates local state, safe
+    const progressTimer = setInterval(() => {
+      setProgress((prev) => Math.max(0, prev - step));
+    }, interval);
+
+    // Separate timer to close the toast — never called inside a state updater
+    const closeTimer = setTimeout(() => {
+      onClose();
+    }, duration);
+
+    return () => {
+      clearInterval(progressTimer);
+      clearTimeout(closeTimer);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed top-6 right-6 z-50 animate-in slide-in-from-top-2 fade-in duration-300">
+      <div className="relative bg-card border border-lime-accent/30 rounded-2xl shadow-2xl shadow-lime-accent/10 overflow-hidden w-80">
+        {/* Content */}
+        <div className="p-4 pr-10">
+          <div className="flex items-start gap-3">
+            {/* Icon */}
+            <div className="w-9 h-9 rounded-xl bg-lime-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <CheckCircle2 className="w-5 h-5 text-lime-accent" />
+            </div>
+            {/* Text */}
+            <div>
+              <p className="text-sm font-semibold text-foreground">Message Sent!</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Thanks for reaching out. I&apos;ll get back to you soon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 w-6 h-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          aria-label="Dismiss"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+
+        {/* Progress bar */}
+        <div className="h-0.5 bg-border">
+          <div
+            className="h-full bg-lime-accent transition-all ease-linear"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ContactSection() {
   const [email, setEmail] = useState("");
@@ -11,6 +76,7 @@ export function ContactSection() {
     "idle"
   );
   const [errorMsg, setErrorMsg] = useState("");
+  const [showToast, setShowToast] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,8 +98,9 @@ export function ContactSection() {
       setStatus("sent");
       setEmail("");
       setMessage("");
+      setShowToast(true);
 
-      // Reset after 4 seconds
+      // Reset button after 4 seconds
       setTimeout(() => setStatus("idle"), 4000);
     } catch (err) {
       setStatus("error");
@@ -44,6 +111,8 @@ export function ContactSection() {
   };
 
   return (
+    <>
+      {showToast && <SuccessToast onClose={() => setShowToast(false)} />}
     <section id="contact" className="w-full px-6 py-16">
       <div className="max-w-6xl mx-auto">
         {/* Two-column grid: Contact form left, Now cards right */}
@@ -137,12 +206,6 @@ export function ContactSection() {
                 <p className="text-sm text-red-500">{errorMsg}</p>
               )}
 
-              {/* Success */}
-              {status === "sent" && (
-                <p className="text-sm text-lime-accent">
-                  Thanks! Your message has been sent.
-                </p>
-              )}
             </form>
           </div>
 
@@ -243,6 +306,6 @@ export function ContactSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
-

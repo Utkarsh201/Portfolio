@@ -16,7 +16,7 @@ export const projects: Project[] = [
         description: "Modeled a virtual Rubik's Cube (3x3) using three distinct classes and standard data structures in C++",
         detailedDescription: "Modeled a virtual Rubik's Cube (3x3) using three distinct classes and standard data structures in C++. Achieved a solving time of under 3 seconds for a Rubik's Cube jumbled 8 times utilizing BFS, DFS, and IDDFS algorithms. Implemented the Korf's IDA* algorithm for optimal solving performance with pattern database heuristics.",
         image: "/rubiks-cube.jpg",
-        technologies: ["C++", "Data Structures", "Algorithms", "IDA*"],
+        technologies: ["C++", "Data Structures", "Algorithms", "IDA*", "Object Oriented Programming"],
         githubUrl: "https://github.com/Utkarsh201/Rubix-Cube.git",
     },
     {
