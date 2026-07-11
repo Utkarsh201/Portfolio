@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { projects, Project } from "@/data/projects";
 import { Globe, Github, ArrowRight } from "lucide-react";
-import Image from "next/image";
 
 // Project Modal Component
 function ProjectModal({

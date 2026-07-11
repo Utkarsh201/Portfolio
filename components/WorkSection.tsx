@@ -22,7 +22,7 @@ export function WorkSection() {
 
                     {/* Work Items */}
                     <div className="space-y-12">
-                        {workExperiences.map((experience, index) => (
+                    {workExperiences.map((experience) => (
                             <div key={experience.id} className="relative pl-12 md:pl-16">
                                 {/* Timeline Dot */}
                                 <div className="absolute left-0 md:left-2 top-1 w-8 h-8 md:w-8 md:h-8 rounded-full bg-card border-2 border-lime-accent flex items-center justify-center">
