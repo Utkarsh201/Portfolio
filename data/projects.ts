@@ -2,67 +2,41 @@ export interface Project {
     id: number;
     title: string;
     description: string;
+    detailedDescription?: string;
     image: string;
-    technologies: Technology[];
+    technologies: string[];
     liveUrl?: string;
     githubUrl?: string;
-    status: "operational" | "development" | "maintenance";
-}
-
-export interface Technology {
-    name: string;
-    icon: string;
-    color?: string;
 }
 
 export const projects: Project[] = [
     {
         id: 1,
-        title: "NotesBuddy",
-        description: "A comprehensive study platform with notes, flashcards, quizzes, AI chatbot, and interactive learning tools",
-        image: "/projects/notesbuddy.png",
-        technologies: [
-            { name: "Next.js", icon: "nextjs" },
-            { name: "TypeScript", icon: "typescript" },
-            { name: "React", icon: "react" },
-            { name: "Vercel", icon: "vercel" },
-            { name: "MongoDB", icon: "mongodb" },
-            { name: "Tailwind", icon: "tailwind" },
-            { name: "Prisma", icon: "prisma" },
-            { name: "MDX", icon: "mdx" },
-        ],
-        liveUrl: "https://notesbuddy.app",
-        githubUrl: "https://github.com/username/notesbuddy",
-        status: "operational",
+        title: "Rubik's Cube Solver – using Korf's IDA* Algorithm",
+        description: "Modeled a virtual Rubik's Cube (3x3) using three distinct classes and standard data structures in C++",
+        detailedDescription: "Modeled a virtual Rubik's Cube (3x3) using three distinct classes and standard data structures in C++. Achieved a solving time of under 3 seconds for a Rubik's Cube jumbled 8 times utilizing BFS, DFS, and IDDFS algorithms. Implemented the Korf's IDA* algorithm for optimal solving performance with pattern database heuristics.",
+        image: "/rubiks-cube.jpg",
+        technologies: ["C++", "Data Structures", "Algorithms", "IDA*"],
+        githubUrl: "https://github.com/Utkarsh201/Rubix-Cube.git",
     },
     {
         id: 2,
         title: "Appwrite MCP Server",
         description: "Model Context Protocol server for seamless Appwrite database operations with 7 powerful tools and 99.9% success rate",
+        detailedDescription: "Model Context Protocol server for seamless Appwrite database operations with 7 powerful tools and 99.9% success rate. Built with TypeScript and Bun runtime for high-performance server-side execution. Deployed on Vercel with Appwrite as the backend database, enabling seamless integration with AI assistants and development workflows.",
         image: "/projects/appwrite-mcp.png",
-        technologies: [
-            { name: "TypeScript", icon: "typescript" },
-            { name: "Bun", icon: "bun" },
-            { name: "Vercel", icon: "vercel" },
-            { name: "Appwrite", icon: "appwrite" },
-        ],
+        technologies: ["TypeScript", "Bun", "Vercel", "Appwrite"],
         liveUrl: "https://appwrite-mcp.dev",
         githubUrl: "https://github.com/username/appwrite-mcp",
-        status: "operational",
     },
     {
         id: 3,
         title: "Portfolio Website",
         description: "A modern, responsive portfolio website built with Next.js and Tailwind CSS featuring dark mode and smooth animations",
+        detailedDescription: "A modern, responsive portfolio website built with Next.js and Tailwind CSS featuring dark mode and smooth animations. Includes sections for work experience, projects, blog posts, and a contact form. Designed with a focus on performance, accessibility, and clean aesthetics using Framer Motion for fluid transitions.",
         image: "/projects/portfolio.png",
-        technologies: [
-            { name: "Next.js", icon: "nextjs" },
-            { name: "TypeScript", icon: "typescript" },
-            { name: "Tailwind", icon: "tailwind" },
-            { name: "Framer Motion", icon: "framer" },
-        ],
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
         liveUrl: "https://portfolio.dev",
         githubUrl: "https://github.com/username/portfolio",
-        status: "operational",
     },
 ];

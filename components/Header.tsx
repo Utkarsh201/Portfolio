@@ -64,7 +64,7 @@ export function Navbar() {
       {/* Right side icons */}
       <div className="flex items-center gap-3">
         <a
-          href="https://github.com/Utkarsh201"
+          href="https://github.com/Utkarsh201/Portfolio"
           target="_blank"
           rel="noopener noreferrer"
         >
